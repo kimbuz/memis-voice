@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#5B2D8E">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/icons/icon-192.svg">
+    <link rel="apple-touch-icon" href="/icons/icon-192.svg">
+    <title>La Voz de Memi 🦄</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <button class="fullscreen-toggle" id="fullscreen-toggle" title="Pantalla completa">⛶</button>
+            <h1 class="app-title" data-es="La Voz de Memi" data-en="Memi's Voice">La Voz de Memi</h1>
+            <div class="header-controls">
+                <button class="recipient-toggle" id="recipient-toggle" title="Cambiar destinatario">👩 Mamá</button>
+                <button class="lang-toggle" id="lang-toggle" title="Switch language">🌐 EN</button>
+            </div>
+        </header>
+        
+        <main class="button-grid">
+            <!-- Quick answers -->
+            <button class="comm-button quick-answer" data-category="yes" data-message-es="SI!" data-message-en="YES!">
+                <span class="button-emoji">👍</span>
+                <span class="button-label" data-es="Sí" data-en="Yes">Sí</span>
+                <span class="button-confirm">✓</span>
+            </button>
+
+            <button class="comm-button quick-answer" data-category="no" data-message-es="NO!" data-message-en="NO!">
+                <span class="button-emoji">👎</span>
+                <span class="button-label" data-es="No" data-en="No">No</span>
+                <span class="button-confirm">✓</span>
+            </button>
+
+            <!-- Main buttons -->
+            <button class="comm-button" data-category="hug" data-message-es="{R}!!! me das un abrazo!" data-message-en="{R}!!! can you give me a hug!">
+                <span class="button-emoji">🤗</span>
+                <span class="button-label" data-es="Abrazo" data-en="Hug">Abrazo</span>
+                <span class="button-confirm">✓</span>
+            </button>
+
+            <button class="comm-button" data-category="love" data-message-es="{R}!!! Te Amo!" data-message-en="{R}!!! I Love You!">
+                <span class="button-emoji">❤️</span>
+                <span class="button-label" data-es="Te Amo" data-en="Love You">Te Amo</span>
+                <span class="button-confirm">✓</span>
+            </button>
+
+            <button class="comm-button" data-category="water" data-message-es="{R}!!! tengo Sed, me traes Jugo!" data-message-en="{R}!!! I'm thirsty, can you bring me juice!">
+                <span class="button-emoji">💧</span>
+                <span class="button-label" data-es="Jugo" data-en="Juice">Jugo</span>
+                <span class="button-confirm">✓</span>
+            </button>
+            
+            <button class="comm-button" data-category="food" data-message-es="{R}!!! me traes Helado!" data-message-en="{R}!!! can you bring me ice cream!">
+                <span class="button-emoji">🍦</span>
+                <span class="button-label" data-es="Helado" data-en="Ice cream">Helado</span>
+                <span class="button-confirm">✓</span>
+            </button>
+
+            <button class="comm-button" data-category="eat" data-message-es="{R}!!! que hay para comer?" data-message-en="{R}!!! what's there to eat?">
+                <span class="button-emoji">🍽️</span>
+                <span class="button-label" data-es="Comer" data-en="Eat">Comer</span>
+                <span class="button-confirm">✓</span>
+            </button>
+
+            <!-- Pain button with submenu -->
+            <button class="comm-button has-submenu" data-category="pain" id="pain-button">
+                <span class="button-emoji">😢</span>
+                <span class="button-label" data-es="Dolor" data-en="Pain">Dolor</span>
+                <span class="submenu-indicator">▼</span>
+                <span class="button-confirm">✓</span>
+            </button>
+            
+            <button class="comm-button has-submenu" data-category="bathroom" id="bathroom-button">
+                <span class="button-emoji">🚽</span>
+                <span class="button-label" data-es="Baño" data-en="Bathroom">Baño</span>
+                <span class="submenu-indicator">▼</span>
+                <span class="button-confirm">✓</span>
+            </button>
+
+            <button class="comm-button" data-category="tv" data-message-es="{R}!!! quiero ver la tele!" data-message-en="{R}!!! I want to watch TV!">
+                <span class="button-emoji">📺</span>
+                <span class="button-label" data-es="Tele" data-en="TV">Tele</span>
+                <span class="button-confirm">✓</span>
+            </button>
+            
+            <button class="comm-button" data-category="play" data-message-es="{R}!!! venis a jugar conmigo?" data-message-en="{R}!!! will you come play with me?">
+                <span class="button-emoji">🎮</span>
+                <span class="button-label" data-es="Jugar" data-en="Play">Jugar</span>
+                <span class="button-confirm">✓</span>
+            </button>
+
+            <button class="comm-button" data-category="paint" data-message-es="{R}!!! quiero pintar!" data-message-en="{R}!!! I want to paint!">
+                <span class="button-emoji">🎨</span>
+                <span class="button-label" data-es="Pintar" data-en="Paint">Pintar</span>
+                <span class="button-confirm">✓</span>
+            </button>
+
+            <button class="comm-button has-submenu" data-category="joke" id="joke-button">
+                <span class="button-emoji">🤡</span>
+                <span class="button-label" data-es="Chiste" data-en="Joke">Chiste</span>
+                <span class="submenu-indicator">▼</span>
+                <span class="button-confirm">✓</span>
+            </button>
+            
+            <button class="comm-button" data-category="sleep" data-message-es="{R}!!! tengo sueño, me contas un cuento?" data-message-en="{R}!!! I'm sleepy, can you tell me a story?">
+                <span class="button-emoji">😴</span>
+                <span class="button-label" data-es="Cuento" data-en="Story">Cuento</span>
+                <span class="button-confirm">✓</span>
+            </button>
+            
+            <button class="comm-button" data-category="help" data-message-es="{R}!!! {R}!!! {R}!!! AYUDA!" data-message-en="{R}!!! {R}!!! {R}!!! HELP!">
+                <span class="button-emoji">🆘</span>
+                <span class="button-label" data-es="Ayuda" data-en="Help">Ayuda</span>
+                <span class="button-confirm">✓</span>
+            </button>
+        </main>
+
+        <!-- Pain submenu overlay -->
+        <div class="submenu-overlay" id="pain-submenu">
+            <div class="submenu-panel">
+                <h2 class="submenu-title" data-es="¿Dónde te duele?" data-en="Where does it hurt?">¿Dónde te duele?</h2>
+                <div class="submenu-grid">
+                    <button class="submenu-btn" data-message-es="{R}!!! me duele la cabeza!" data-message-en="{R}!!! my head hurts!">
+                        <span class="submenu-emoji">🤯</span>
+                        <span class="submenu-label" data-es="Cabeza" data-en="Head">Cabeza</span>
+                    </button>
+                    <button class="submenu-btn" data-message-es="{R}!!! me duele la garganta!" data-message-en="{R}!!! my throat hurts!">
+                        <span class="submenu-emoji">🗣️</span>
+                        <span class="submenu-label" data-es="Garganta" data-en="Throat">Garganta</span>
+                    </button>
+                    <button class="submenu-btn" data-message-es="{R}!!! me duele la pansa!" data-message-en="{R}!!! my tummy hurts!">
+                        <span class="submenu-emoji">🤢</span>
+                        <span class="submenu-label" data-es="Pansa" data-en="Tummy">Pansa</span>
+                    </button>
+                    <button class="submenu-btn" data-message-es="{R}!!! me duele el brazo!" data-message-en="{R}!!! my arm hurts!">
+                        <span class="submenu-emoji">💪</span>
+                        <span class="submenu-label" data-es="Brazo" data-en="Arm">Brazo</span>
+                    </button>
+                    <button class="submenu-btn" data-message-es="{R}!!! me duele la pierna!" data-message-en="{R}!!! my leg hurts!">
+                        <span class="submenu-emoji">🦵</span>
+                        <span class="submenu-label" data-es="Pierna" data-en="Leg">Pierna</span>
+                    </button>
+                    <button class="submenu-btn" data-message-es="{R}!!! me duele la cola!" data-message-en="{R}!!! my butt hurts!">
+                        <span class="submenu-emoji">🍑</span>
+                        <span class="submenu-label" data-es="Cola" data-en="Butt">Cola</span>
+                    </button>
+                </div>
+                <button class="submenu-close" id="pain-submenu-close" data-es="Cerrar" data-en="Close">Cerrar</button>
+            </div>
+        </div>
+
+        <!-- Bathroom submenu overlay -->
+        <div class="submenu-overlay" id="bathroom-submenu">
+            <div class="submenu-panel">
+                <h2 class="submenu-title" data-es="¿Qué necesitás?" data-en="What do you need?">¿Qué necesitás?</h2>
+                <div class="submenu-grid">
+                    <button class="submenu-btn" data-message-es="{R}!!! tengo que hacer pis!" data-message-en="{R}!!! I need to pee!">
+                        <span class="submenu-emoji">💦</span>
+                        <span class="submenu-label" data-es="Hacer pis" data-en="Pee">Hacer pis</span>
+                    </button>
+                    <button class="submenu-btn" data-message-es="{R}!!! tengo que hacer caca!" data-message-en="{R}!!! I need to poop!">
+                        <span class="submenu-emoji">💩</span>
+                        <span class="submenu-label" data-es="Hacer caca" data-en="Poop">Hacer caca</span>
+                    </button>
+                    <button class="submenu-btn" data-message-es="{R}!!! me quiero bañar!" data-message-en="{R}!!! I want to take a bath!">
+                        <span class="submenu-emoji">🛁</span>
+                        <span class="submenu-label" data-es="Bañarme" data-en="Bath">Bañarme</span>
+                    </button>
+                </div>
+                <button class="submenu-close" id="bathroom-submenu-close" data-es="Cerrar" data-en="Close">Cerrar</button>
+            </div>
+        </div>
+
+        <!-- Joke submenu overlay -->
+        <div class="submenu-overlay" id="joke-submenu">
+            <div class="submenu-panel">
+                <h2 class="submenu-title" data-es="¿Cómo querés el chiste?" data-en="How do you want the joke?">¿Cómo querés el chiste?</h2>
+                <div class="submenu-grid">
+                    <button class="submenu-btn" data-message-es="joke-local" data-message-en="joke-local">
+                        <span class="submenu-emoji">🎲</span>
+                        <span class="submenu-label" data-es="Chiste Random" data-en="Random Joke">Chiste Random</span>
+                    </button>
+                    <button class="submenu-btn" data-message-es="joke-alexa" data-message-en="joke-alexa">
+                        <span class="submenu-emoji">🔊</span>
+                        <span class="submenu-label" data-es="Alexa cuenta" data-en="Alexa tells">Alexa cuenta</span>
+                    </button>
+                </div>
+                <button class="submenu-close" id="joke-submenu-close" data-es="Cerrar" data-en="Close">Cerrar</button>
+            </div>
+        </div>
+
+        <!-- Custom message input -->
+        <footer class="message-bar">
+            <input type="text" id="custom-message" class="message-input" 
+                   data-placeholder-es="Escribí tu mensaje..." 
+                   data-placeholder-en="Type your message..."
+                   placeholder="Escribí tu mensaje..." 
+                   maxlength="200" autocomplete="off">
+            <button id="send-message" class="send-button" title="Enviar">
+                <span class="send-icon">📣</span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Sparkle/confetti canvas overlay -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <script src="app.js"></script>
+    <script>
+        // Register Service Worker for PWA install
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("/sw.js").catch(() => {});
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,668 @@
+/* ============================================
+   Memi's Unicorn Magic Buttons 🦄
+   Violet, Rainbow & Unicorn Theme
+   ============================================ */
+
+/* Reset and base */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-water: #a8e6ff;
+    --color-food: #ffd1f7;
+    --color-hug: #ffb3de;
+    --color-pain: #d4a5ff;
+    --color-bathroom: #b8f0e0;
+    --color-play: #fff3a8;
+    --color-sleep: #c4b8ff;
+    --color-help: #ffaacc;
+    --shadow-color: rgba(128, 0, 255, 0.15);
+    --violet-dark: #5B2D8E;
+    --violet-mid: #8B5CF6;
+    --violet-light: #C4B5FD;
+    --pink-accent: #F472B6;
+    --rainbow-1: #FF6B6B;
+    --rainbow-2: #FFA947;
+    --rainbow-3: #FFE066;
+    --rainbow-4: #7BED9F;
+    --rainbow-5: #70A1FF;
+    --rainbow-6: #A78BFA;
+    --rainbow-7: #F472B6;
+    --bg-gradient: linear-gradient(160deg, #e8d5f5 0%, #f3e7ff 25%, #fce4ec 50%, #e8d5f5 75%, #ddd6fe 100%);
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', 'Arial Rounded MT Bold', 'Nunito', sans-serif;
+    background: var(--bg-gradient);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
+/* Animated rainbow background shimmer */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        45deg,
+        rgba(255, 107, 107, 0.05),
+        rgba(255, 169, 71, 0.05),
+        rgba(255, 224, 102, 0.05),
+        rgba(123, 237, 159, 0.05),
+        rgba(112, 161, 255, 0.05),
+        rgba(167, 139, 250, 0.05),
+        rgba(244, 114, 182, 0.05)
+    );
+    background-size: 400% 400%;
+    animation: rainbow-shimmer 20s ease infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Floating unicorn sparkles in background */
+body::after {
+    content: '✨🦄✨';
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    font-size: 1.2rem;
+    opacity: 0.3;
+    animation: float 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* App container */
+.app-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    padding: 16px;
+    gap: 12px;
+    z-index: 1;
+    overflow-y: auto;
+}
+
+/* Header */
+.app-header {
+    text-align: center;
+    flex-shrink: 0;
+    position: relative;
+}
+
+/* Language toggle button */
+.header-controls {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    gap: 6px;
+}
+
+.lang-toggle,
+.recipient-toggle {
+    background: rgba(255, 255, 255, 0.7);
+    border: 2px solid var(--violet-light);
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--violet-dark);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.lang-toggle:active,
+.recipient-toggle:active {
+    transform: scale(0.93);
+    background: rgba(167, 139, 250, 0.2);
+}
+
+/* Fullscreen toggle button */
+.fullscreen-toggle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: rgba(255, 255, 255, 0.7);
+    border: 2px solid var(--violet-light);
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--violet-dark);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.fullscreen-toggle:active {
+    transform: scale(0.93);
+    background: rgba(167, 139, 250, 0.2);
+}
+
+.app-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--violet-dark);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Button grid */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    flex: 1;
+    align-content: center;
+    max-width: 700px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Individual buttons */
+.comm-button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 120px;
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    border-radius: 24px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.3s ease;
+    box-shadow: 
+        0 6px 20px var(--shadow-color),
+        0 2px 6px rgba(139, 92, 246, 0.1),
+        inset 0 1px 2px rgba(255, 255, 255, 0.5);
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Rainbow gradient border on hover/focus */
+.comm-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.5) 0%,
+        rgba(255, 255, 255, 0.1) 30%,
+        rgba(167, 139, 250, 0.05) 100%
+    );
+    pointer-events: none;
+}
+
+/* Subtle rainbow border animation */
+.comm-button::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 28px;
+    padding: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--rainbow-1),
+        var(--rainbow-2),
+        var(--rainbow-3),
+        var(--rainbow-4),
+        var(--rainbow-5),
+        var(--rainbow-6),
+        var(--rainbow-7),
+        var(--rainbow-1)
+    );
+    background-size: 200% 100%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.comm-button:active::after,
+.comm-button.pressed::after {
+    opacity: 1;
+}
+
+/* Rainbow wave animation class (applied via JS every 10s) */
+.comm-button.rainbow-wave::after {
+    opacity: 1;
+    animation: rainbow-slide 0.8s linear;
+}
+
+@keyframes rainbow-slide {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* Button colors - unicorn pastel palette */
+.comm-button[data-category="yes"]      { background: linear-gradient(135deg, #6bef8a, #a8f5bc); }
+.comm-button[data-category="no"]       { background: linear-gradient(135deg, #ff7b7b, #ffaaaa); }
+.comm-button[data-category="water"]    { background: linear-gradient(135deg, #a8e6ff, #c4f0ff); }
+.comm-button[data-category="food"]     { background: linear-gradient(135deg, #ffd1f7, #ffe4fb); }
+.comm-button[data-category="eat"]      { background: linear-gradient(135deg, #ffe0b2, #fff3e0); }
+.comm-button[data-category="hug"]      { background: linear-gradient(135deg, #ffb3de, #ffd1eb); }
+.comm-button[data-category="love"]     { background: linear-gradient(135deg, #ff8a8a, #ffb3b3); }
+.comm-button[data-category="pain"]     { background: linear-gradient(135deg, #d4a5ff, #e4c8ff); }
+.comm-button[data-category="bathroom"] { background: linear-gradient(135deg, #b8f0e0, #d4f7ee); }
+.comm-button[data-category="tv"]       { background: linear-gradient(135deg, #b3d4ff, #d6e8ff); }
+.comm-button[data-category="play"]     { background: linear-gradient(135deg, #fff3a8, #fff9d4); }
+.comm-button[data-category="paint"]    { background: linear-gradient(135deg, #ffd6e8, #ffe8f2); }
+.comm-button[data-category="joke"]     { background: linear-gradient(135deg, #ffe5b4, #fff0d6); }
+.comm-button[data-category="sleep"]    { background: linear-gradient(135deg, #c4b8ff, #ddd6fe); }
+.comm-button[data-category="help"]     { background: linear-gradient(135deg, #ffaacc, #ffc8dd); }
+
+/* Button content */
+.button-emoji {
+    font-size: 3rem;
+    line-height: 1;
+    filter: drop-shadow(1px 2px 3px rgba(91, 45, 142, 0.2));
+}
+
+.button-label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--violet-dark);
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+/* Submenu indicator arrow on buttons with submenus */
+.submenu-indicator {
+    position: absolute;
+    bottom: 6px;
+    right: 10px;
+    font-size: 0.8rem;
+    color: var(--violet-mid);
+    opacity: 0.7;
+}
+
+/* Confirmation checkmark (hidden by default) */
+.button-confirm {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.9), rgba(244, 114, 182, 0.9));
+    border-radius: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+/* Button states */
+.comm-button:active {
+    transform: scale(0.93);
+    box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.comm-button.pressed {
+    animation: bounce-pop 0.5s ease;
+}
+
+.comm-button.confirmed .button-confirm {
+    opacity: 1;
+    animation: confirm-pop 0.4s ease;
+}
+
+/* Disabled during request */
+.comm-button.sending {
+    animation: unicorn-pulse 0.8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Global lock after any message is sent */
+.app-locked .comm-button {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.app-locked .comm-button.confirmed {
+    opacity: 1;
+}
+
+/* Hide buttons when input is focused (typing mode) */
+.app-container .button-grid,
+.app-container .app-header {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.app-container.typing-mode .button-grid,
+.app-container.typing-mode .app-header {
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+    position: absolute;
+    visibility: hidden;
+}
+
+.app-container.typing-mode {
+    justify-content: center;
+}
+
+.message-bar {
+    transition: transform 0.3s ease;
+}
+
+.app-container.typing-mode .message-bar {
+    margin: 0 auto;
+    transform: translateY(-20px);
+}
+
+.app-locked .message-bar {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* Rainbow border animation triggered every 10 seconds */
+.comm-button.rainbow-wave::after {
+    opacity: 1;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes bounce-pop {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.88); }
+    60% { transform: scale(1.08); }
+    80% { transform: scale(0.97); }
+    100% { transform: scale(1); }
+}
+
+@keyframes confirm-pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes unicorn-pulse {
+    0%, 100% { 
+        box-shadow: 0 6px 20px var(--shadow-color);
+        border-color: rgba(255, 255, 255, 0.6);
+    }
+    50% { 
+        box-shadow: 0 6px 35px rgba(167, 139, 250, 0.5), 0 0 15px rgba(244, 114, 182, 0.3);
+        border-color: rgba(167, 139, 250, 0.8);
+    }
+}
+
+@keyframes rainbow-shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ============================================
+   Quick Answer Buttons (Si/No)
+   ============================================ */
+
+.comm-button.quick-answer {
+    min-height: 80px;
+}
+
+/* ============================================
+   Pain Submenu Overlay
+   ============================================ */
+
+.submenu-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(91, 45, 142, 0.6);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.submenu-overlay.active {
+    display: flex;
+}
+
+.submenu-panel {
+    background: white;
+    border-radius: 28px;
+    padding: 24px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(91, 45, 142, 0.3);
+    animation: confirm-pop 0.3s ease;
+}
+
+.submenu-title {
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--violet-dark);
+    margin-bottom: 16px;
+}
+
+.submenu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.submenu-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 16px 10px;
+    border: 2px solid var(--violet-light);
+    border-radius: 18px;
+    background: linear-gradient(135deg, #f3e7ff, #fce4ec);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.submenu-btn:active {
+    transform: scale(0.93);
+    box-shadow: 0 2px 12px rgba(139, 92, 246, 0.3);
+}
+
+.submenu-btn.sent {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.9), rgba(244, 114, 182, 0.9));
+    border-color: transparent;
+}
+
+.submenu-btn.sent .submenu-label {
+    color: white;
+}
+
+.submenu-emoji {
+    font-size: 2.2rem;
+}
+
+.submenu-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--violet-dark);
+}
+
+.submenu-close {
+    display: block;
+    margin: 16px auto 0;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 14px;
+    background: var(--violet-light);
+    color: var(--violet-dark);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.submenu-close:active {
+    transform: scale(0.93);
+}
+
+/* ============================================
+   Message Input Bar
+   ============================================ */
+
+.message-bar {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    max-width: 700px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.message-input {
+    flex: 1;
+    padding: 14px 18px;
+    border: 3px solid var(--violet-light);
+    border-radius: 20px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    color: var(--violet-dark);
+    background: rgba(255, 255, 255, 0.8);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.message-input:focus {
+    border-color: var(--violet-mid);
+    box-shadow: 0 0 12px rgba(139, 92, 246, 0.25);
+}
+
+.message-input::placeholder {
+    color: #9a8bbf;
+}
+
+.send-button {
+    width: 56px;
+    height: 56px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--violet-mid), var(--pink-accent));
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    transition: transform 0.15s, box-shadow 0.15s;
+    flex-shrink: 0;
+}
+
+.send-button:active {
+    transform: scale(0.9);
+    box-shadow: 0 2px 6px rgba(139, 92, 246, 0.3);
+}
+
+.send-button .send-icon {
+    font-size: 1.6rem;
+}
+
+.send-button.sent {
+    background: linear-gradient(135deg, #7BED9F, #4CAF50);
+}
+
+/* ============================================
+   Sparkle Canvas
+   ============================================ */
+
+#sparkle-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* ============================================
+   Responsive: 3 columns on wider tablets
+   ============================================ */
+
+@media (min-width: 700px) {
+    .button-grid {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 900px;
+    }
+
+    .comm-button {
+        min-height: 140px;
+    }
+
+    .button-emoji {
+        font-size: 3.5rem;
+    }
+
+    .button-label {
+        font-size: 1.4rem;
+    }
+
+    .app-title {
+        font-size: 2.8rem;
+    }
+
+    .message-bar {
+        max-width: 900px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .button-grid {
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 1100px;
+    }
+
+    .comm-button {
+        min-height: 160px;
+    }
+}
+
+/* Landscape phone / small tablet adjustments */
+@media (max-height: 500px) {
+    .app-container {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .app-title {
+        font-size: 1.5rem;
+    }
+
+    .comm-button {
+        min-height: 80px;
+    }
+
+    .button-emoji {
+        font-size: 2rem;
+    }
+
+    .button-label {
+        font-size: 1rem;
+    }
+}

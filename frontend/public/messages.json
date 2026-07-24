@@ -1,0 +1,328 @@
+{
+    "buttons": [
+        {
+            "id": "yes",
+            "emoji": "👍",
+            "label": {
+                "es": "Sí",
+                "en": "Yes"
+            },
+            "message": {
+                "es": "SI!",
+                "en": "YES!"
+            },
+            "type": "quick"
+        },
+        {
+            "id": "no",
+            "emoji": "👎",
+            "label": {
+                "es": "No",
+                "en": "No"
+            },
+            "message": {
+                "es": "NO!",
+                "en": "NO!"
+            },
+            "type": "quick"
+        },
+        {
+            "id": "hug",
+            "emoji": "🤗",
+            "label": {
+                "es": "Abrazo",
+                "en": "Hug"
+            },
+            "message": {
+                "es": "{R}!!! me das un abrazo!",
+                "en": "{R}!!! can you give me a hug!"
+            }
+        },
+        {
+            "id": "love",
+            "emoji": "❤️",
+            "label": {
+                "es": "Te Amo",
+                "en": "Love You"
+            },
+            "message": {
+                "es": "{R}!!! Te Amo!",
+                "en": "{R}!!! I Love You!"
+            }
+        },
+        {
+            "id": "water",
+            "emoji": "💧",
+            "label": {
+                "es": "Jugo",
+                "en": "Juice"
+            },
+            "message": {
+                "es": "{R}!!! tengo Sed, me traes Jugo!",
+                "en": "{R}!!! I'm thirsty, can you bring me juice!"
+            }
+        },
+        {
+            "id": "food",
+            "emoji": "🍦",
+            "label": {
+                "es": "Helado",
+                "en": "Ice cream"
+            },
+            "message": {
+                "es": "{R}!!! me traes Helado!",
+                "en": "{R}!!! can you bring me ice cream!"
+            }
+        },
+        {
+            "id": "eat",
+            "emoji": "🍽️",
+            "label": {
+                "es": "Comer",
+                "en": "Eat"
+            },
+            "message": {
+                "es": "{R}!!! que hay para comer?",
+                "en": "{R}!!! what's there to eat?"
+            }
+        },
+        {
+            "id": "pain",
+            "emoji": "😢",
+            "label": {
+                "es": "Dolor",
+                "en": "Pain"
+            },
+            "type": "submenu",
+            "submenuTitle": {
+                "es": "¿Dónde te duele?",
+                "en": "Where does it hurt?"
+            },
+            "options": [
+                {
+                    "emoji": "🤯",
+                    "label": {
+                        "es": "Cabeza",
+                        "en": "Head"
+                    },
+                    "message": {
+                        "es": "{R}!!! me duele la cabeza!",
+                        "en": "{R}!!! my head hurts!"
+                    }
+                },
+                {
+                    "emoji": "🗣️",
+                    "label": {
+                        "es": "Garganta",
+                        "en": "Throat"
+                    },
+                    "message": {
+                        "es": "{R}!!! me duele la garganta!",
+                        "en": "{R}!!! my throat hurts!"
+                    }
+                },
+                {
+                    "emoji": "🤢",
+                    "label": {
+                        "es": "Pansa",
+                        "en": "Tummy"
+                    },
+                    "message": {
+                        "es": "{R}!!! me duele la pansa!",
+                        "en": "{R}!!! my tummy hurts!"
+                    }
+                },
+                {
+                    "emoji": "💪",
+                    "label": {
+                        "es": "Brazo",
+                        "en": "Arm"
+                    },
+                    "message": {
+                        "es": "{R}!!! me duele el brazo!",
+                        "en": "{R}!!! my arm hurts!"
+                    }
+                },
+                {
+                    "emoji": "🦵",
+                    "label": {
+                        "es": "Pierna",
+                        "en": "Leg"
+                    },
+                    "message": {
+                        "es": "{R}!!! me duele la pierna!",
+                        "en": "{R}!!! my leg hurts!"
+                    }
+                },
+                {
+                    "emoji": "🍑",
+                    "label": {
+                        "es": "Cola",
+                        "en": "Butt"
+                    },
+                    "message": {
+                        "es": "{R}!!! me duele la cola!",
+                        "en": "{R}!!! my butt hurts!"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "bathroom",
+            "emoji": "🚽",
+            "label": {
+                "es": "Baño",
+                "en": "Bathroom"
+            },
+            "type": "submenu",
+            "submenuTitle": {
+                "es": "¿Qué necesitás?",
+                "en": "What do you need?"
+            },
+            "options": [
+                {
+                    "emoji": "💦",
+                    "label": {
+                        "es": "Hacer pis",
+                        "en": "Pee"
+                    },
+                    "message": {
+                        "es": "{R}!!! tengo que hacer pis!",
+                        "en": "{R}!!! I need to pee!"
+                    }
+                },
+                {
+                    "emoji": "💩",
+                    "label": {
+                        "es": "Hacer caca",
+                        "en": "Poop"
+                    },
+                    "message": {
+                        "es": "{R}!!! tengo que hacer caca!",
+                        "en": "{R}!!! I need to poop!"
+                    }
+                },
+                {
+                    "emoji": "🛁",
+                    "label": {
+                        "es": "Bañarme",
+                        "en": "Bath"
+                    },
+                    "message": {
+                        "es": "{R}!!! me quiero bañar!",
+                        "en": "{R}!!! I want to take a bath!"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "tv",
+            "emoji": "📺",
+            "label": {
+                "es": "Tele",
+                "en": "TV"
+            },
+            "message": {
+                "es": "{R}!!! quiero ver la tele!",
+                "en": "{R}!!! I want to watch TV!"
+            }
+        },
+        {
+            "id": "play",
+            "emoji": "🎮",
+            "label": {
+                "es": "Jugar",
+                "en": "Play"
+            },
+            "message": {
+                "es": "{R}!!! venis a jugar conmigo?",
+                "en": "{R}!!! will you come play with me?"
+            }
+        },
+        {
+            "id": "paint",
+            "emoji": "🎨",
+            "label": {
+                "es": "Pintar",
+                "en": "Paint"
+            },
+            "message": {
+                "es": "{R}!!! quiero pintar!",
+                "en": "{R}!!! I want to paint!"
+            }
+        },
+        {
+            "id": "joke",
+            "emoji": "🤡",
+            "label": {
+                "es": "Chiste",
+                "en": "Joke"
+            },
+            "type": "submenu",
+            "submenuTitle": {
+                "es": "¿Cómo querés el chiste?",
+                "en": "How do you want the joke?"
+            },
+            "options": [
+                {
+                    "emoji": "🎲",
+                    "label": {
+                        "es": "Chiste Random",
+                        "en": "Random Joke"
+                    },
+                    "message": {
+                        "es": "joke-local",
+                        "en": "joke-local"
+                    }
+                },
+                {
+                    "emoji": "🔊",
+                    "label": {
+                        "es": "Alexa cuenta",
+                        "en": "Alexa tells"
+                    },
+                    "message": {
+                        "es": "joke-alexa",
+                        "en": "joke-alexa"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sleep",
+            "emoji": "😴",
+            "label": {
+                "es": "Cuento",
+                "en": "Story"
+            },
+            "message": {
+                "es": "{R}!!! tengo sueño, me contas un cuento?",
+                "en": "{R}!!! I'm sleepy, can you tell me a story?"
+            }
+        },
+        {
+            "id": "help",
+            "emoji": "🆘",
+            "label": {
+                "es": "Ayuda",
+                "en": "Help"
+            },
+            "message": {
+                "es": "{R}!!! {R}!!! {R}!!! AYUDA!",
+                "en": "{R}!!! {R}!!! {R}!!! HELP!"
+            }
+        }
+    ],
+    "recipients": {
+        "mama": {
+            "es": "Mamá",
+            "en": "Mommy",
+            "icon": "👩"
+        },
+        "papa": {
+            "es": "Papá",
+            "en": "Daddy",
+            "icon": "👨"
+        }
+    }
+}
